@@ -1,0 +1,10 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include oled-bootanim.example.toml
+recursive-include embedded *
+recursive-include examples *
+recursive-include legacy *
+recursive-include tests *
+include samples/README.md

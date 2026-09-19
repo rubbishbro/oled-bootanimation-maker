@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Build / test artifacts
+build/
+dist/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated / heavy assets (examples are kept on purpose)
+output.h
+binary.gif
+*.mp4
+center_crop*.mp4
+
+!examples/output.h
+!examples/binary.gif

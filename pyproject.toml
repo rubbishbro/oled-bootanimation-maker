@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oled-bootanim"
+version = "0.2.0"
+description = "Convert videos and GIFs into monochrome OLED boot animation data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "rubbishbro" }]
+keywords = ["oled", "ssd1306", "sh1106", "u8g2", "boot-animation", "embedded"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+  "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = [
+  "numpy>=1.21",
+  "Pillow>=9.0",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+video = ["moviepy>=1.0.3"]
+web = ["gradio>=4.0"]
+dev = [
+  "moviepy>=1.0.3",
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "ruff>=0.6",
+  "black>=24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/rubbishbro/oled-bootanimation-maker"
+Repository = "https://github.com/rubbishbro/oled-bootanimation-maker"
+Issues = "https://github.com/rubbishbro/oled-bootanimation-maker/issues"
+
+[project.scripts]
+oled-bootanim = "oled_anim.cli:main"
+
+[tool.setuptools]
+packages = ["oled_anim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.coverage.run]
+source = ["oled_anim"]

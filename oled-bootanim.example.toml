@@ -1,0 +1,33 @@
+# Example configuration for oled-bootanim.
+#
+# Use it with:  oled-bootanim video --config oled-bootanim.example.toml ...
+# Command line options always override values from this file.
+
+[defaults]
+width = 128
+height = 64
+dither = "floyd-steinberg"
+auto_threshold = true
+rotate = 0
+flip = "none"
+
+[video]
+preset = "ssd1306"
+fit = "crop"
+crop_width = 1024
+crop_height = 512
+fps = 30
+seconds = 10
+output_compressed = "boot_anim_compressed.h"
+
+[gif]
+preset = "u8g2-xbm"
+frames = 60
+fit = "pad"
+output_bin = "boot_anim.bin"
+
+[mp4-to-gif]
+fps = 15
+seconds = 6
+width = 128
+height = 64

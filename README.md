@@ -6,6 +6,14 @@
 
 把视频或 GIF 转换成单色 OLED（默认 `128x64`）的逐帧位图数据，输出可直接烧进固件的 C 头文件，同时生成预览 GIF。配套一个零动态分配的 C 播放器，可直接跑在 STM32 / ESP32 / AVR 上。
 
+## 网页版
+
+**[在线使用 OLED 开机动画工具](https://rubbishbro.github.io/oled-bootanimation-maker/)**
+
+选择 GIF 或浏览器能解码的视频，或填写允许跨域读取的 HTTPS 媒体直链。转换后可以下载预览 GIF 和 C 头文件。默认的 128×64、`page-lsb` 适用于常见的 SSD1306 / SH1106。
+
+离线使用时，下载 [oled.html](oled_anim/oled.html) 后直接打开。已安装命令行工具时，也可以用 `oled-bootanim web` 打开同一个 HTML 文件。
+
 ## 特性
 
 - **视频 / GIF → 动画**：时间区间截取、裁剪或等比适配、缩放、灰度化。
@@ -15,7 +23,7 @@
 - **多格式输出**：C 头文件、原始 `.bin`、PNG 序列、ASCII 预览、预览 GIF。
 - **体积优化**：连续帧去重 + 帧间差分 + RLE 压缩头文件，通常可省 40%–90% Flash。
 - **批处理与配置**：多输入批量转换，TOML 配置文件保存预设。
-- **轻量基础安装**：核心仅 NumPy + Pillow；视频、Web UI 为可选 extra。
+- **轻量基础安装**：核心仅 NumPy + Pillow；命令行的视频处理需要 `video` extra。
 - **嵌入式播放器**：`embedded/` 下提供解码器与播放示例。
 
 ## 安装
@@ -25,7 +33,6 @@
 ```bash
 pip install oled-bootanim            # 仅 GIF 流程
 pip install "oled-bootanim[video]"   # 额外支持视频流程
-pip install "oled-bootanim[web]"     # 额外支持 Web UI
 ```
 
 从源码开发安装：
@@ -71,13 +78,6 @@ oled-bootanim video --input a.mp4 b.mp4 c.mp4 --output-dir build/ --preset ssd13
 
 ```bash
 oled-bootanim video --config oled-bootanim.example.toml --input boot.mp4
-```
-
-### Web UI（可选）
-
-```bash
-pip install "oled-bootanim[web]"
-oled-bootanim web            # http://127.0.0.1:7860
 ```
 
 ### 兼容旧脚本
@@ -199,7 +199,7 @@ docker run --rm -v "$PWD:/data" oled-bootanim video --input /data/boot.mp4 \
 │   ├── progress.py        # 进度显示
 │   ├── moviepy_compat.py  # MoviePy 1.x / 2.x 兼容层
 │   ├── video.py / gif.py / mp4_tools.py
-│   └── webapp.py          # 可选 Gradio UI
+│   └── oled.html          # 单文件离线网页
 ├── embedded/              # C 解码器 / 播放器
 ├── examples/              # 示例输入、产物与 C 播放示例
 ├── legacy/                # 旧入口脚本（已弃用，保留兼容）

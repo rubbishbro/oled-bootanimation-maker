@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; media-src blob:; connect-src http: https:; base-uri 'none'; form-action 'none'">
+  <title>OLED 开机动画</title>
+  <link id="site-icon" rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAjElEQVR42u2W0Q6AIAhF1fF39bn1d271GpgamUAb9018uHhg7obgcikrlqXtmGu5Is8ka156RHqR8zLVHmBHJJL2DkC/029UI6tOwO4IuCjfju1/BO5eS6lczz0qMIJclUCrWc4uAAe1WQIjTfpHBFrb7yOoRDKJRIRjWWrlNYlMyMxylNDTmi+hy7BO6hIsbpDP1+gAAAAASUVORK5CYII=">
+  <style>
+    @font-face {
+      font-family: "Chewy";
+      font-style: normal;
+      font-weight: 400;
+      src: url("data:font/woff2;base64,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") format("woff2");
+    }
+    @font-face {
+      font-family: "ZCOOL KuaiLe";
+      font-style: normal;
+      font-weight: 400;
+      src: url("data:font/woff2;base64,d09GMgABAAAAAAQAAA0AAAAABwwAAAOuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHB4GYABUEQgKhGiEBgsOAAE2AiQDGAQgBYQgByAMBxu4BcjEh96rekmqMYYrSUOc3T3nLHyJX4Dz96dqPmAA1yOJ0hzdw3LfOsYgba1YW4NypYoWqCLQYeziMtrAAEhFOXOAmV9cp1CDgIRl2b4Dwp3DnA0FwJ7KakAUa+wujAm9TB9QhlMz0Mxl3tRpF+bwNKqTY1xEPhngzsHFICN5YME+LlvVMZNtJcBMPjiWygfB9Ot0qMGCoHr3ZjPco8mx2YxKZ+TP7tBew178yqmv9KhpPMSMLCMLW0obpRt5kLgixtRWsQhKK8BNJQzVMr+L47hcklVE8rJJeiohhNjTuQwqpjezIs9RmiEEBVFHDYKZCqLIU3HD2O6ziVaNRhREntbSXT0V7HxcS3UWWlzulzKiKIhBKvAiH7ILNj/l6aRG4B198yBvgH8L85Z1xiDyVDALhmKzEOYN6bPioLggblkntHzmpJ7XZOl5Q4wXBJ7nBUeaIFgFPu0/6eyzz37pFkkiHxNJekIiknTVVUSScNFIHX/ZdPmntvTDfIacxNpuarohnll6gj43z5nIWqvpf+MdY10Ga2zIiHYkNSdmFNoMBUO/6PKf+6gg/ZjDDiec6WA2MeEXXX7SpMg/bItVHj134q877cd8owjdC/NDSP/KzbGma4tY0w6b9lYCMJZoF5i099pTwbQzvtAxi+NXEZeJIZ6J0/jGc5aSedn6M4qZE0xg4ubsLEOqbXomHq6pLMvKejp7eqW+mZ61ONuWbb0vtYr7FPtulfHGXoXxhLWLf8277jmFMa/gXrd5IkiS+pse+D/1eyPUT4nqX4xQ1ygPaZXq/Zm0a8pUIbMS9u7KY1U+v6qhQKdU2vkzlu/X8dmfXiuymLPGf1Nz3JdZ5TePL9W6Jz+75tP75FdkDynkzrkrLttCvrM9ZFl+RX6AFMJRrV3JahDiLkYzj/pRWm4Cf4+2nxLnIQeNUNxL+X6n1XD5IZKCco8ykIFBMb4EFpn4ADiM40ogaMY+KFAKAyjRiEEjk/EDeJBAAhHEMYoudCEMPSdCcMHuEBIIwAt76rM4nOhEGDG4ocMctrCFdawhCSu8sN2JDuzCCTc0AiwZg4BjiMPbz6/V6EUnutGNnrbr1SxX9UhtY4zFWixgzp975AmxmUaz5lZbfQgxeOHeCXGOIq4eRjUoPDOaca6nthFDGD44YW9nzOBMAp492hxHNZp313BjsfRUEjZ0wo4wgjnDYYThRgDOfcdxdOEwVB9GAB3wjyrKVstPKPDb5MvRC63yYUY+4W5yBgAAAA==") format("woff2");
+    }
+    :root {
+      color-scheme: light;
+      color: #292929;
+      background: #ededed;
+      font: 16px/1.45 "Times New Roman", "Liberation Serif", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+      --edge: #818e9c;
+      --link: #0000b4;
+      --bevel: linear-gradient(#fff 0%, #f5f8fa 40%, #cbd9e6 100%);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    main {
+      width: min(100% - 36px, 620px);
+      margin: clamp(42px, 17vh, 150px) auto 56px;
+    }
+    h1 {
+      margin: 0 0 clamp(32px, 6vh, 52px);
+      font-size: clamp(35px, 5.7vw, 50px);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      color: var(--link);
+    }
+    .title-wordmark {
+      font-family: "Chewy", "ZCOOL KuaiLe", sans-serif;
+      font-weight: 400;
+      color: #1515ee;
+      -webkit-text-stroke: 2px #171717;
+      paint-order: stroke fill;
+      text-shadow: 5px 6px 6px #0006;
+    }
+    .title-icon { flex: none; width: 32px; height: 32px; image-rendering: pixelated; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    label { display: block; font-weight: bold; }
+    input, select, button { font: inherit; color: inherit; }
+    input[type="number"], input[type="url"], select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 36px;
+      margin-top: 5px;
+      padding: 4px 7px;
+      border: 1px solid var(--edge);
+      border-radius: 0;
+      background-color: white;
+    }
+    input[type="number"], input[type="url"] { box-shadow: inset 1px 1px 2px #c5cfda; }
+    select { background-image: var(--bevel); }
+    .drop {
+      margin-bottom: 16px;
+      padding: 10px;
+      border: 1px solid var(--edge);
+      background: #fafafa;
+      box-shadow: inset 1px 1px 2px #c5cfda;
+      overflow-wrap: anywhere;
+    }
+    .drop.active { border-color: var(--link); background: #e5edfa; }
+    input[type="file"] { max-width: 100%; margin-top: 6px; font-size: 14px; }
+    input[type="file"]::file-selector-button { font: inherit; margin-right: 8px; }
+    .drop small { display: block; margin-top: 5px; color: #555; }
+    .url-input { margin: 0 0 16px; }
+    .parameters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.8fr);
+      gap: 12px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    summary {
+      width: fit-content;
+      padding: 6px 0;
+      color: var(--link);
+      cursor: pointer;
+    }
+    .option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .check { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .command {
+      min-width: 100px;
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 1px solid var(--edge);
+      border-radius: 0;
+      box-shadow: inset 0 0 0 1px #ffffffa6;
+      background: var(--bevel);
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .command:hover:not(:disabled) { border-color: #3f5680; }
+    .command:active:not(:disabled) { background: #cbd9e6; }
+    .command:disabled { color: #606060; cursor: default; }
+    a { color: var(--link); }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    #status {
+      min-height: 21px;
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #555;
+    }
+    #status[data-error="true"] { color: #852c20; }
+    .result { margin-top: 22px; border-top: 1px solid #a4a4a4; padding-top: 14px; }
+    .result h2 { margin: 0 0 6px; font-size: 17px; }
+    .display {
+      display: grid;
+      width: min(100%, 320px);
+      aspect-ratio: 2 / 1;
+      place-items: center;
+      padding: 4px;
+      border: 1px solid var(--edge);
+      background: #000;
+    }
+    .display img { width: 100%; height: 100%; min-height: 0; object-fit: contain; image-rendering: pixelated; }
+    #stats { margin: 6px 0 0; color: #555; font-size: 14px; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 0; }
+    @media (max-width: 480px) {
+      .parameters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .packing { grid-column: 1 / -1; }
+      details[open] { grid-column: 1 / -1; }
+      details[open] + .command { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>
+      <img class="title-icon" id="title-icon" width="32" height="32" alt="">
+      <span class="title-wordmark">OLED 开机动画</span>
+    </h1>
+    <form id="converter">
+      <fieldset id="controls">
+        <div class="drop" id="drop">
+          <label for="source">GIF 或视频</label>
+          <input type="file" id="source" accept=".gif,image/gif,.mp4,.webm,.mov,video/*">
+          <small id="file-hint">也可以把文件拖到这里。</small>
+        </div>
+        <label class="url-input">或填 GIF / 视频直链
+          <input type="url" id="media-url" placeholder="https://example.org/animation.gif">
+        </label>
+        <div class="parameters">
+          <label>宽度 px<input id="width" type="number" min="1" max="512" value="128" required></label>
+          <label>高度 px<input id="height" type="number" min="1" max="512" value="64" required></label>
+          <label class="packing">字节排列
+            <select id="packing">
+              <option value="page-lsb">page-lsb · SSD1306 / SH1106</option>
+              <option value="page-msb">page-msb · 纵向，高位在上</option>
+              <option value="row-msb">row-msb · Adafruit GFX</option>
+              <option value="row-lsb">row-lsb · XBM</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <details>
+            <summary>转换设置</summary>
+            <div class="option-grid">
+              <label id="gif-options">GIF 最多帧数<input id="gif-frames" type="number" min="1" max="300" value="30" required></label>
+              <label data-video>视频时长 s<input id="seconds" type="number" min="0.1" max="30" step="0.1" value="10" required></label>
+              <label data-video>视频帧率 fps<input id="fps" type="number" min="1" max="60" value="30" required></label>
+              <label>阈值<input id="threshold" type="number" min="0" max="255" value="128" required></label>
+              <label>抖动
+                <select id="dither">
+                  <option value="none">无</option>
+                  <option value="bayer">Bayer</option>
+                  <option value="floyd-steinberg">Floyd–Steinberg</option>
+                  <option value="atkinson">Atkinson</option>
+                </select>
+              </label>
+            </div>
+            <label class="check"><input id="invert" type="checkbox"> 黑白反色</label>
+          </details>
+          <button class="command" type="submit" id="convert">转换</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="status" role="status" aria-live="polite">文件在浏览器内转换。</p>
+    <section id="result" class="result" aria-labelledby="preview-heading" hidden>
+      <h2 id="preview-heading">OLED 预览</h2>
+      <div class="display">
+        <img id="preview" alt="单色 OLED 动画预览">
+      </div>
+      <p id="stats"></p>
+      <p class="downloads">
+        <a id="download-header" download="oled_animation.h">下载 C 头文件</a>
+        <a id="download-gif" download="preview.gif">下载 GIF</a>
+      </p>
+    </section>
+  </main>
+  <!-- Third-party GIF codec, omggif 1.0.10 (MIT). Application script follows. -->
+  <script>
+// (c) Dean McNamee <dean@gmail.com>, 2013.
+//
+// https://github.com/deanm/omggif
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to
+// deal in the Software without restriction, including without limitation the
+// rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+// sell copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+// FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+// IN THE SOFTWARE.
+//
+// omggif is a JavaScript implementation of a GIF 89a encoder and decoder,
+// including animation and compression.  It does not rely on any specific
+// underlying system, so should run in the browser, Node, or Plask.
+
+"use strict";
+
+function GifWriter(buf, width, height, gopts) {
+  var p = 0;
+
+  var gopts = gopts === undefined ? { } : gopts;
+  var loop_count = gopts.loop === undefined ? null : gopts.loop;
+  var global_palette = gopts.palette === undefined ? null : gopts.palette;
+
+  if (width <= 0 || height <= 0 || width > 65535 || height > 65535)
+    throw new Error("Width/Height invalid.");
+
+  function check_palette_and_num_colors(palette) {
+    var num_colors = palette.length;
+    if (num_colors < 2 || num_colors > 256 ||  num_colors & (num_colors-1)) {
+      throw new Error(
+          "Invalid code/color length, must be power of 2 and 2 .. 256.");
+    }
+    return num_colors;
+  }
+
+  // - Header.
+  buf[p++] = 0x47; buf[p++] = 0x49; buf[p++] = 0x46;  // GIF
+  buf[p++] = 0x38; buf[p++] = 0x39; buf[p++] = 0x61;  // 89a
+
+  // Handling of Global Color Table (palette) and background index.
+  var gp_num_colors_pow2 = 0;
+  var background = 0;
+  if (global_palette !== null) {
+    var gp_num_colors = check_palette_and_num_colors(global_palette);
+    while (gp_num_colors >>= 1) ++gp_num_colors_pow2;
+    gp_num_colors = 1 << gp_num_colors_pow2;
+    --gp_num_colors_pow2;
+    if (gopts.background !== undefined) {
+      background = gopts.background;
+      if (background >= gp_num_colors)
+        throw new Error("Background index out of range.");
+      // The GIF spec states that a background index of 0 should be ignored, so
+      // this is probably a mistake and you really want to set it to another
+      // slot in the palette.  But actually in the end most browsers, etc end
+      // up ignoring this almost completely (including for dispose background).
+      if (background === 0)
+        throw new Error("Background index explicitly passed as 0.");
+    }
+  }
+
+  // - Logical Screen Descriptor.
+  // NOTE(deanm): w/h apparently ignored by implementations, but set anyway.
+  buf[p++] = width & 0xff; buf[p++] = width >> 8 & 0xff;
+  buf[p++] = height & 0xff; buf[p++] = height >> 8 & 0xff;
+  // NOTE: Indicates 0-bpp original color resolution (unused?).
+  buf[p++] = (global_palette !== null ? 0x80 : 0) |  // Global Color Table Flag.
+             gp_num_colors_pow2;  // NOTE: No sort flag (unused?).
+  buf[p++] = background;  // Background Color Index.
+  buf[p++] = 0;  // Pixel aspect ratio (unused?).
+
+  // - Global Color Table
+  if (global_palette !== null) {
+    for (var i = 0, il = global_palette.length; i < il; ++i) {
+      var rgb = global_palette[i];
+      buf[p++] = rgb >> 16 & 0xff;
+      buf[p++] = rgb >> 8 & 0xff;
+      buf[p++] = rgb & 0xff;
+    }
+  }
+
+  if (loop_count !== null) {  // Netscape block for looping.
+    if (loop_count < 0 || loop_count > 65535)
+      throw new Error("Loop count invalid.")
+    // Extension code, label, and length.
+    buf[p++] = 0x21; buf[p++] = 0xff; buf[p++] = 0x0b;
+    // NETSCAPE2.0
+    buf[p++] = 0x4e; buf[p++] = 0x45; buf[p++] = 0x54; buf[p++] = 0x53;
+    buf[p++] = 0x43; buf[p++] = 0x41; buf[p++] = 0x50; buf[p++] = 0x45;
+    buf[p++] = 0x32; buf[p++] = 0x2e; buf[p++] = 0x30;
+    // Sub-block
+    buf[p++] = 0x03; buf[p++] = 0x01;
+    buf[p++] = loop_count & 0xff; buf[p++] = loop_count >> 8 & 0xff;
+    buf[p++] = 0x00;  // Terminator.
+  }
+
+
+  var ended = false;
+
+  this.addFrame = function(x, y, w, h, indexed_pixels, opts) {
+    if (ended === true) { --p; ended = false; }  // Un-end.
+
+    opts = opts === undefined ? { } : opts;
+
+    // TODO(deanm): Bounds check x, y.  Do they need to be within the virtual
+    // canvas width/height, I imagine?
+    if (x < 0 || y < 0 || x > 65535 || y > 65535)
+      throw new Error("x/y invalid.")
+
+    if (w <= 0 || h <= 0 || w > 65535 || h > 65535)
+      throw new Error("Width/Height invalid.")
+
+    if (indexed_pixels.length < w * h)
+      throw new Error("Not enough pixels for the frame size.");
+
+    var using_local_palette = true;
+    var palette = opts.palette;
+    if (palette === undefined || palette === null) {
+      using_local_palette = false;
+      palette = global_palette;
+    }
+
+    if (palette === undefined || palette === null)
+      throw new Error("Must supply either a local or global palette.");
+
+    var num_colors = check_palette_and_num_colors(palette);
+
+    // Compute the min_code_size (power of 2), destroying num_colors.
+    var min_code_size = 0;
+    while (num_colors >>= 1) ++min_code_size;
+    num_colors = 1 << min_code_size;  // Now we can easily get it back.
+
+    var delay = opts.delay === undefined ? 0 : opts.delay;
+
+    // From the spec:
+    //     0 -   No disposal specified. The decoder is
+    //           not required to take any action.
+    //     1 -   Do not dispose. The graphic is to be left
+    //           in place.
+    //     2 -   Restore to background color. The area used by the
+    //           graphic must be restored to the background color.
+    //     3 -   Restore to previous. The decoder is required to
+    //           restore the area overwritten by the graphic with
+    //           what was there prior to rendering the graphic.
+    //  4-7 -    To be defined.
+    // NOTE(deanm): Dispose background doesn't really work, apparently most
+    // browsers ignore the background palette index and clear to transparency.
+    var disposal = opts.disposal === undefined ? 0 : opts.disposal;
+    if (disposal < 0 || disposal > 3)  // 4-7 is reserved.
+      throw new Error("Disposal out of range.");
+
+    var use_transparency = false;
+    var transparent_index = 0;
+    if (opts.transparent !== undefined && opts.transparent !== null) {
+      use_transparency = true;
+      transparent_index = opts.transparent;
+      if (transparent_index < 0 || transparent_index >= num_colors)
+        throw new Error("Transparent color index.");
+    }
+
+    if (disposal !== 0 || use_transparency || delay !== 0) {
+      // - Graphics Control Extension
+      buf[p++] = 0x21; buf[p++] = 0xf9;  // Extension / Label.
+      buf[p++] = 4;  // Byte size.
+
+      buf[p++] = disposal << 2 | (use_transparency === true ? 1 : 0);
+      buf[p++] = delay & 0xff; buf[p++] = delay >> 8 & 0xff;
+      buf[p++] = transparent_index;  // Transparent color index.
+      buf[p++] = 0;  // Block Terminator.
+    }
+
+    // - Image Descriptor
+    buf[p++] = 0x2c;  // Image Seperator.
+    buf[p++] = x & 0xff; buf[p++] = x >> 8 & 0xff;  // Left.
+    buf[p++] = y & 0xff; buf[p++] = y >> 8 & 0xff;  // Top.
+    buf[p++] = w & 0xff; buf[p++] = w >> 8 & 0xff;
+    buf[p++] = h & 0xff; buf[p++] = h >> 8 & 0xff;
+    // NOTE: No sort flag (unused?).
+    // TODO(deanm): Support interlace.
+    buf[p++] = using_local_palette === true ? (0x80 | (min_code_size-1)) : 0;
+
+    // - Local Color Table
+    if (using_local_palette === true) {
+      for (var i = 0, il = palette.length; i < il; ++i) {
+        var rgb = palette[i];
+        buf[p++] = rgb >> 16 & 0xff;
+        buf[p++] = rgb >> 8 & 0xff;
+        buf[p++] = rgb & 0xff;
+      }
+    }
+
+    p = GifWriterOutputLZWCodeStream(
+            buf, p, min_code_size < 2 ? 2 : min_code_size, indexed_pixels);
+
+    return p;
+  };
+
+  this.end = function() {
+    if (ended === false) {
+      buf[p++] = 0x3b;  // Trailer.
+      ended = true;
+    }
+    return p;
+  };
+
+  this.getOutputBuffer = function() { return buf; };
+  this.setOutputBuffer = function(v) { buf = v; };
+  this.getOutputBufferPosition = function() { return p; };
+  this.setOutputBufferPosition = function(v) { p = v; };
+}
+
+// Main compression routine, palette indexes -> LZW code stream.
+// |index_stream| must have at least one entry.
+function GifWriterOutputLZWCodeStream(buf, p, min_code_size, index_stream) {
+  buf[p++] = min_code_size;
+  var cur_subblock = p++;  // Pointing at the length field.
+
+  var clear_code = 1 << min_code_size;
+  var code_mask = clear_code - 1;
+  var eoi_code = clear_code + 1;
+  var next_code = eoi_code + 1;
+
+  var cur_code_size = min_code_size + 1;  // Number of bits per code.
+  var cur_shift = 0;
+  // We have at most 12-bit codes, so we should have to hold a max of 19
+  // bits here (and then we would write out).
+  var cur = 0;
+
+  function emit_bytes_to_buffer(bit_block_size) {
+    while (cur_shift >= bit_block_size) {
+      buf[p++] = cur & 0xff;
+      cur >>= 8; cur_shift -= 8;
+      if (p === cur_subblock + 256) {  // Finished a subblock.
+        buf[cur_subblock] = 255;
+        cur_subblock = p++;
+      }
+    }
+  }
+
+  function emit_code(c) {
+    cur |= c << cur_shift;
+    cur_shift += cur_code_size;
+    emit_bytes_to_buffer(8);
+  }
+
+  // I am not an expert on the topic, and I don't want to write a thesis.
+  // However, it is good to outline here the basic algorithm and the few data
+  // structures and optimizations here that make this implementation fast.
+  // The basic idea behind LZW is to build a table of previously seen runs
+  // addressed by a short id (herein called output code).  All data is
+  // referenced by a code, which represents one or more values from the
+  // original input stream.  All input bytes can be referenced as the same
+  // value as an output code.  So if you didn't want any compression, you
+  // could more or less just output the original bytes as codes (there are
+  // some details to this, but it is the idea).  In order to achieve
+  // compression, values greater then the input range (codes can be up to
+  // 12-bit while input only 8-bit) represent a sequence of previously seen
+  // inputs.  The decompressor is able to build the same mapping while
+  // decoding, so there is always a shared common knowledge between the
+  // encoding and decoder, which is also important for "timing" aspects like
+  // how to handle variable bit width code encoding.
+  //
+  // One obvious but very important consequence of the table system is there
+  // is always a unique id (at most 12-bits) to map the runs.  'A' might be
+  // 4, then 'AA' might be 10, 'AAA' 11, 'AAAA' 12, etc.  This relationship
+  // can be used for an effecient lookup strategy for the code mapping.  We
+  // need to know if a run has been seen before, and be able to map that run
+  // to the output code.  Since we start with known unique ids (input bytes),
+  // and then from those build more unique ids (table entries), we can
+  // continue this chain (almost like a linked list) to always have small
+  // integer values that represent the current byte chains in the encoder.
+  // This means instead of tracking the input bytes (AAAABCD) to know our
+  // current state, we can track the table entry for AAAABC (it is guaranteed
+  // to exist by the nature of the algorithm) and the next character D.
+  // Therefor the tuple of (table_entry, byte) is guaranteed to also be
+  // unique.  This allows us to create a simple lookup key for mapping input
+  // sequences to codes (table indices) without having to store or search
+  // any of the code sequences.  So if 'AAAA' has a table entry of 12, the
+  // tuple of ('AAAA', K) for any input byte K will be unique, and can be our
+  // key.  This leads to a integer value at most 20-bits, which can always
+  // fit in an SMI value and be used as a fast sparse array / object key.
+
+  // Output code for the current contents of the index buffer.
+  var ib_code = index_stream[0] & code_mask;  // Load first input index.
+  var code_table = { };  // Key'd on our 20-bit "tuple".
+
+  emit_code(clear_code);  // Spec says first code should be a clear code.
+
+  // First index already loaded, process the rest of the stream.
+  for (var i = 1, il = index_stream.length; i < il; ++i) {
+    var k = index_stream[i] & code_mask;
+    var cur_key = ib_code << 8 | k;  // (prev, k) unique tuple.
+    var cur_code = code_table[cur_key];  // buffer + k.
+
+    // Check if we have to create a new code table entry.
+    if (cur_code === undefined) {  // We don't have buffer + k.
+      // Emit index buffer (without k).
+      // This is an inline version of emit_code, because this is the core
+      // writing routine of the compressor (and V8 cannot inline emit_code
+      // because it is a closure here in a different context).  Additionally
+      // we can call emit_byte_to_buffer less often, because we can have
+      // 30-bits (from our 31-bit signed SMI), and we know our codes will only
+      // be 12-bits, so can safely have 18-bits there without overflow.
+      // emit_code(ib_code);
+      cur |= ib_code << cur_shift;
+      cur_shift += cur_code_size;
+      while (cur_shift >= 8) {
+        buf[p++] = cur & 0xff;
+        cur >>= 8; cur_shift -= 8;
+        if (p === cur_subblock + 256) {  // Finished a subblock.
+          buf[cur_subblock] = 255;
+          cur_subblock = p++;
+        }
+      }
+
+      if (next_code === 4096) {  // Table full, need a clear.
+        emit_code(clear_code);
+        next_code = eoi_code + 1;
+        cur_code_size = min_code_size + 1;
+        code_table = { };
+      } else {  // Table not full, insert a new entry.
+        // Increase our variable bit code sizes if necessary.  This is a bit
+        // tricky as it is based on "timing" between the encoding and
+        // decoder.  From the encoders perspective this should happen after
+        // we've already emitted the index buffer and are about to create the
+        // first table entry that would overflow our current code bit size.
+        if (next_code >= (1 << cur_code_size)) ++cur_code_size;
+        code_table[cur_key] = next_code++;  // Insert into code table.
+      }
+
+      ib_code = k;  // Index buffer to single input k.
+    } else {
+      ib_code = cur_code;  // Index buffer to sequence in code table.
+    }
+  }
+
+  emit_code(ib_code);  // There will still be something in the index buffer.
+  emit_code(eoi_code);  // End Of Information.
+
+  // Flush / finalize the sub-blocks stream to the buffer.
+  emit_bytes_to_buffer(1);
+
+  // Finish the sub-blocks, writing out any unfinished lengths and
+  // terminating with a sub-block of length 0.  If we have already started
+  // but not yet used a sub-block it can just become the terminator.
+  if (cur_subblock + 1 === p) {  // Started but unused.
+    buf[cur_subblock] = 0;
+  } else {  // Started and used, write length and additional terminator block.
+    buf[cur_subblock] = p - cur_subblock - 1;
+    buf[p++] = 0;
+  }
+  return p;
+}
+
+function GifReader(buf) {
+  var p = 0;
+
+  // - Header (GIF87a or GIF89a).
+  if (buf[p++] !== 0x47 ||            buf[p++] !== 0x49 || buf[p++] !== 0x46 ||
+      buf[p++] !== 0x38 || (buf[p++]+1 & 0xfd) !== 0x38 || buf[p++] !== 0x61) {
+    throw new Error("Invalid GIF 87a/89a header.");
+  }
+
+  // - Logical Screen Descriptor.
+  var width = buf[p++] | buf[p++] << 8;
+  var height = buf[p++] | buf[p++] << 8;
+  var pf0 = buf[p++];  // <Packed Fields>.
+  var global_palette_flag = pf0 >> 7;
+  var num_global_colors_pow2 = pf0 & 0x7;
+  var num_global_colors = 1 << (num_global_colors_pow2 + 1);
+  var background = buf[p++];
+  buf[p++];  // Pixel aspect ratio (unused?).
+
+  var global_palette_offset = null;
+  var global_palette_size   = null;
+
+  if (global_palette_flag) {
+    global_palette_offset = p;
+    global_palette_size = num_global_colors;
+    p += num_global_colors * 3;  // Seek past palette.
+  }
+
+  var no_eof = true;
+
+  var frames = [ ];
+
+  var delay = 0;
+  var transparent_index = null;
+  var disposal = 0;  // 0 - No disposal specified.
+  var loop_count = null;
+
+  this.width = width;
+  this.height = height;
+
+  while (no_eof && p < buf.length) {
+    switch (buf[p++]) {
+      case 0x21:  // Graphics Control Extension Block
+        switch (buf[p++]) {
+          case 0xff:  // Application specific block
+            // Try if it's a Netscape block (with animation loop counter).
+            if (buf[p   ] !== 0x0b ||  // 21 FF already read, check block size.
+                // NETSCAPE2.0
+                buf[p+1 ] == 0x4e && buf[p+2 ] == 0x45 && buf[p+3 ] == 0x54 &&
+                buf[p+4 ] == 0x53 && buf[p+5 ] == 0x43 && buf[p+6 ] == 0x41 &&
+                buf[p+7 ] == 0x50 && buf[p+8 ] == 0x45 && buf[p+9 ] == 0x32 &&
+                buf[p+10] == 0x2e && buf[p+11] == 0x30 &&
+                // Sub-block
+                buf[p+12] == 0x03 && buf[p+13] == 0x01 && buf[p+16] == 0) {
+              p += 14;
+              loop_count = buf[p++] | buf[p++] << 8;
+              p++;  // Skip terminator.
+            } else {  // We don't know what it is, just try to get past it.
+              p += 12;
+              while (true) {  // Seek through subblocks.
+                var block_size = buf[p++];
+                // Bad block size (ex: undefined from an out of bounds read).
+                if (!(block_size >= 0)) throw Error("Invalid block size");
+                if (block_size === 0) break;  // 0 size is terminator
+                p += block_size;
+              }
+            }
+            break;
+
+          case 0xf9:  // Graphics Control Extension
+            if (buf[p++] !== 0x4 || buf[p+4] !== 0)
+              throw new Error("Invalid graphics extension block.");
+            var pf1 = buf[p++];
+            delay = buf[p++] | buf[p++] << 8;
+            transparent_index = buf[p++];
+            if ((pf1 & 1) === 0) transparent_index = null;
+            disposal = pf1 >> 2 & 0x7;
+            p++;  // Skip terminator.
+            break;
+
+          case 0xfe:  // Comment Extension.
+            while (true) {  // Seek through subblocks.
+              var block_size = buf[p++];
+              // Bad block size (ex: undefined from an out of bounds read).
+              if (!(block_size >= 0)) throw Error("Invalid block size");
+              if (block_size === 0) break;  // 0 size is terminator
+              // console.log(buf.slice(p, p+block_size).toString('ascii'));
+              p += block_size;
+            }
+            break;
+
+          default:
+            throw new Error(
+                "Unknown graphic control label: 0x" + buf[p-1].toString(16));
+        }
+        break;
+
+      case 0x2c:  // Image Descriptor.
+        var x = buf[p++] | buf[p++] << 8;
+        var y = buf[p++] | buf[p++] << 8;
+        var w = buf[p++] | buf[p++] << 8;
+        var h = buf[p++] | buf[p++] << 8;
+        var pf2 = buf[p++];
+        var local_palette_flag = pf2 >> 7;
+        var interlace_flag = pf2 >> 6 & 1;
+        var num_local_colors_pow2 = pf2 & 0x7;
+        var num_local_colors = 1 << (num_local_colors_pow2 + 1);
+        var palette_offset = global_palette_offset;
+        var palette_size = global_palette_size;
+        var has_local_palette = false;
+        if (local_palette_flag) {
+          var has_local_palette = true;
+          palette_offset = p;  // Override with local palette.
+          palette_size = num_local_colors;
+          p += num_local_colors * 3;  // Seek past palette.
+        }
+
+        var data_offset = p;
+
+        p++;  // codesize
+        while (true) {
+          var block_size = buf[p++];
+          // Bad block size (ex: undefined from an out of bounds read).
+          if (!(block_size >= 0)) throw Error("Invalid block size");
+          if (block_size === 0) break;  // 0 size is terminator
+          p += block_size;
+        }
+
+        frames.push({x: x, y: y, width: w, height: h,
+                     has_local_palette: has_local_palette,
+                     palette_offset: palette_offset,
+                     palette_size: palette_size,
+                     data_offset: data_offset,
+                     data_length: p - data_offset,
+                     transparent_index: transparent_index,
+                     interlaced: !!interlace_flag,
+                     delay: delay,
+                     disposal: disposal});
+        break;
+
+      case 0x3b:  // Trailer Marker (end of file).
+        no_eof = false;
+        break;
+
+      default:
+        throw new Error("Unknown gif block: 0x" + buf[p-1].toString(16));
+        break;
+    }
+  }
+
+  this.numFrames = function() {
+    return frames.length;
+  };
+
+  this.loopCount = function() {
+    return loop_count;
+  };
+
+  this.frameInfo = function(frame_num) {
+    if (frame_num < 0 || frame_num >= frames.length)
+      throw new Error("Frame index out of range.");
+    return frames[frame_num];
+  }
+
+  this.decodeAndBlitFrameBGRA = function(frame_num, pixels) {
+    var frame = this.frameInfo(frame_num);
+    var num_pixels = frame.width * frame.height;
+    var index_stream = new Uint8Array(num_pixels);  // At most 8-bit indices.
+    GifReaderLZWOutputIndexStream(
+        buf, frame.data_offset, index_stream, num_pixels);
+    var palette_offset = frame.palette_offset;
+
+    // NOTE(deanm): It seems to be much faster to compare index to 256 than
+    // to === null.  Not sure why, but CompareStub_EQ_STRICT shows up high in
+    // the profile, not sure if it's related to using a Uint8Array.
+    var trans = frame.transparent_index;
+    if (trans === null) trans = 256;
+
+    // We are possibly just blitting to a portion of the entire frame.
+    // That is a subrect within the framerect, so the additional pixels
+    // must be skipped over after we finished a scanline.
+    var framewidth  = frame.width;
+    var framestride = width - framewidth;
+    var xleft       = framewidth;  // Number of subrect pixels left in scanline.
+
+    // Output indicies of the top left and bottom right corners of the subrect.
+    var opbeg = ((frame.y * width) + frame.x) * 4;
+    var opend = ((frame.y + frame.height) * width + frame.x) * 4;
+    var op    = opbeg;
+
+    var scanstride = framestride * 4;
+
+    // Use scanstride to skip past the rows when interlacing.  This is skipping
+    // 7 rows for the first two passes, then 3 then 1.
+    if (frame.interlaced === true) {
+      scanstride += width * 4 * 7;  // Pass 1.
+    }
+
+    var interlaceskip = 8;  // Tracking the row interval in the current pass.
+
+    for (var i = 0, il = index_stream.length; i < il; ++i) {
+      var index = index_stream[i];
+
+      if (xleft === 0) {  // Beginning of new scan line
+        op += scanstride;
+        xleft = framewidth;
+        if (op >= opend) { // Catch the wrap to switch passes when interlacing.
+          scanstride = framestride * 4 + width * 4 * (interlaceskip-1);
+          // interlaceskip / 2 * 4 is interlaceskip << 1.
+          op = opbeg + (framewidth + framestride) * (interlaceskip << 1);
+          interlaceskip >>= 1;
+        }
+      }
+
+      if (index === trans) {
+        op += 4;
+      } else {
+        var r = buf[palette_offset + index * 3];
+        var g = buf[palette_offset + index * 3 + 1];
+        var b = buf[palette_offset + index * 3 + 2];
+        pixels[op++] = b;
+        pixels[op++] = g;
+        pixels[op++] = r;
+        pixels[op++] = 255;
+      }
+      --xleft;
+    }
+  };
+
+  // I will go to copy and paste hell one day...
+  this.decodeAndBlitFrameRGBA = function(frame_num, pixels) {
+    var frame = this.frameInfo(frame_num);
+    var num_pixels = frame.width * frame.height;
+    var index_stream = new Uint8Array(num_pixels);  // At most 8-bit indices.
+    GifReaderLZWOutputIndexStream(
+        buf, frame.data_offset, index_stream, num_pixels);
+    var palette_offset = frame.palette_offset;
+
+    // NOTE(deanm): It seems to be much faster to compare index to 256 than
+    // to === null.  Not sure why, but CompareStub_EQ_STRICT shows up high in
+    // the profile, not sure if it's related to using a Uint8Array.
+    var trans = frame.transparent_index;
+    if (trans === null) trans = 256;
+
+    // We are possibly just blitting to a portion of the entire frame.
+    // That is a subrect within the framerect, so the additional pixels
+    // must be skipped over after we finished a scanline.
+    var framewidth  = frame.width;
+    var framestride = width - framewidth;
+    var xleft       = framewidth;  // Number of subrect pixels left in scanline.
+
+    // Output indicies of the top left and bottom right corners of the subrect.
+    var opbeg = ((frame.y * width) + frame.x) * 4;
+    var opend = ((frame.y + frame.height) * width + frame.x) * 4;
+    var op    = opbeg;
+
+    var scanstride = framestride * 4;
+
+    // Use scanstride to skip past the rows when interlacing.  This is skipping
+    // 7 rows for the first two passes, then 3 then 1.
+    if (frame.interlaced === true) {
+      scanstride += width * 4 * 7;  // Pass 1.
+    }
+
+    var interlaceskip = 8;  // Tracking the row interval in the current pass.
+
+    for (var i = 0, il = index_stream.length; i < il; ++i) {
+      var index = index_stream[i];
+
+      if (xleft === 0) {  // Beginning of new scan line
+        op += scanstride;
+        xleft = framewidth;
+        if (op >= opend) { // Catch the wrap to switch passes when interlacing.
+          scanstride = framestride * 4 + width * 4 * (interlaceskip-1);
+          // interlaceskip / 2 * 4 is interlaceskip << 1.
+          op = opbeg + (framewidth + framestride) * (interlaceskip << 1);
+          interlaceskip >>= 1;
+        }
+      }
+
+      if (index === trans) {
+        op += 4;
+      } else {
+        var r = buf[palette_offset + index * 3];
+        var g = buf[palette_offset + index * 3 + 1];
+        var b = buf[palette_offset + index * 3 + 2];
+        pixels[op++] = r;
+        pixels[op++] = g;
+        pixels[op++] = b;
+        pixels[op++] = 255;
+      }
+      --xleft;
+    }
+  };
+}
+
+function GifReaderLZWOutputIndexStream(code_stream, p, output, output_length) {
+  var min_code_size = code_stream[p++];
+
+  var clear_code = 1 << min_code_size;
+  var eoi_code = clear_code + 1;
+  var next_code = eoi_code + 1;
+
+  var cur_code_size = min_code_size + 1;  // Number of bits per code.
+  // NOTE: This shares the same name as the encoder, but has a different
+  // meaning here.  Here this masks each code coming from the code stream.
+  var code_mask = (1 << cur_code_size) - 1;
+  var cur_shift = 0;
+  var cur = 0;
+
+  var op = 0;  // Output pointer.
+
+  var subblock_size = code_stream[p++];
+
+  // TODO(deanm): Would using a TypedArray be any faster?  At least it would
+  // solve the fast mode / backing store uncertainty.
+  // var code_table = Array(4096);
+  var code_table = new Int32Array(4096);  // Can be signed, we only use 20 bits.
+
+  var prev_code = null;  // Track code-1.
+
+  while (true) {
+    // Read up to two bytes, making sure we always 12-bits for max sized code.
+    while (cur_shift < 16) {
+      if (subblock_size === 0) break;  // No more data to be read.
+
+      cur |= code_stream[p++] << cur_shift;
+      cur_shift += 8;
+
+      if (subblock_size === 1) {  // Never let it get to 0 to hold logic above.
+        subblock_size = code_stream[p++];  // Next subblock.
+      } else {
+        --subblock_size;
+      }
+    }
+
+    // TODO(deanm): We should never really get here, we should have received
+    // and EOI.
+    if (cur_shift < cur_code_size)
+      break;
+
+    var code = cur & code_mask;
+    cur >>= cur_code_size;
+    cur_shift -= cur_code_size;
+
+    // TODO(deanm): Maybe should check that the first code was a clear code,
+    // at least this is what you're supposed to do.  But actually our encoder
+    // now doesn't emit a clear code first anyway.
+    if (code === clear_code) {
+      // We don't actually have to clear the table.  This could be a good idea
+      // for greater error checking, but we don't really do any anyway.  We
+      // will just track it with next_code and overwrite old entries.
+
+      next_code = eoi_code + 1;
+      cur_code_size = min_code_size + 1;
+      code_mask = (1 << cur_code_size) - 1;
+
+      // Don't update prev_code ?
+      prev_code = null;
+      continue;
+    } else if (code === eoi_code) {
+      break;
+    }
+
+    // We have a similar situation as the decoder, where we want to store
+    // variable length entries (code table entries), but we want to do in a
+    // faster manner than an array of arrays.  The code below stores sort of a
+    // linked list within the code table, and then "chases" through it to
+    // construct the dictionary entries.  When a new entry is created, just the
+    // last byte is stored, and the rest (prefix) of the entry is only
+    // referenced by its table entry.  Then the code chases through the
+    // prefixes until it reaches a single byte code.  We have to chase twice,
+    // first to compute the length, and then to actually copy the data to the
+    // output (backwards, since we know the length).  The alternative would be
+    // storing something in an intermediate stack, but that doesn't make any
+    // more sense.  I implemented an approach where it also stored the length
+    // in the code table, although it's a bit tricky because you run out of
+    // bits (12 + 12 + 8), but I didn't measure much improvements (the table
+    // entries are generally not the long).  Even when I created benchmarks for
+    // very long table entries the complexity did not seem worth it.
+    // The code table stores the prefix entry in 12 bits and then the suffix
+    // byte in 8 bits, so each entry is 20 bits.
+
+    var chase_code = code < next_code ? code : prev_code;
+
+    // Chase what we will output, either {CODE} or {CODE-1}.
+    var chase_length = 0;
+    var chase = chase_code;
+    while (chase > clear_code) {
+      chase = code_table[chase] >> 8;
+      ++chase_length;
+    }
+
+    var k = chase;
+
+    var op_end = op + chase_length + (chase_code !== code ? 1 : 0);
+    if (op_end > output_length) {
+      console.log("Warning, gif stream longer than expected.");
+      return;
+    }
+
+    // Already have the first byte from the chase, might as well write it fast.
+    output[op++] = k;
+
+    op += chase_length;
+    var b = op;  // Track pointer, writing backwards.
+
+    if (chase_code !== code)  // The case of emitting {CODE-1} + k.
+      output[op++] = k;
+
+    chase = chase_code;
+    while (chase_length--) {
+      chase = code_table[chase];
+      output[--b] = chase & 0xff;  // Write backwards.
+      chase >>= 8;  // Pull down to the prefix code.
+    }
+
+    if (prev_code !== null && next_code < 4096) {
+      code_table[next_code++] = prev_code << 8 | k;
+      // TODO(deanm): Figure out this clearing vs code growth logic better.  I
+      // have an feeling that it should just happen somewhere else, for now it
+      // is awkward between when we grow past the max and then hit a clear code.
+      // For now just check if we hit the max 12-bits (then a clear code should
+      // follow, also of course encoded in 12-bits).
+      if (next_code >= code_mask+1 && cur_code_size < 12) {
+        ++cur_code_size;
+        code_mask = code_mask << 1 | 1;
+      }
+    }
+
+    prev_code = code;
+  }
+
+  if (op !== output_length) {
+    console.log("Warning, gif stream shorter than expected.");
+  }
+
+  return output;
+}
+
+// CommonJS.
+try { exports.GifWriter = GifWriter; exports.GifReader = GifReader } catch(e) {}
+  </script>
+  <script>
+    "use strict";
+
+    const byId = id => document.getElementById(id);
+    byId("title-icon").src = byId("site-icon").href;
+    const form = byId("converter");
+    const source = byId("source");
+    const mediaUrl = byId("media-url");
+    const controls = byId("controls");
+    const drop = byId("drop");
+    const resultPanel = byId("result");
+    const preview = byId("preview");
+    const downloads = [byId("download-header"), byId("download-gif")];
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
+    const yieldToPage = () => new Promise(resolve => setTimeout(resolve, 0));
+
+    const BAYER = [
+      [0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
+      [12, 44, 4, 36, 14, 46, 6, 38], [60, 28, 52, 20, 62, 30, 54, 22],
+      [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],
+      [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21],
+    ];
+    const DIFFUSION = {
+      "floyd-steinberg": [[1, 0, 7 / 16], [-1, 1, 3 / 16], [0, 1, 5 / 16], [1, 1, 1 / 16]],
+      atkinson: [[1, 0, 1 / 8], [2, 0, 1 / 8], [-1, 1, 1 / 8],
+                 [0, 1, 1 / 8], [1, 1, 1 / 8], [0, 2, 1 / 8]],
+    };
+    const HEX = Array.from({ length: 256 }, (_, i) =>
+      "0x" + i.toString(16).toUpperCase().padStart(2, "0"));
+
+    let selectedFile;
+    let resultUrls = [];
+
+    function setStatus(message, error = false) {
+      byId("status").textContent = message;
+      byId("status").dataset.error = error;
+    }
+
+    function clearResult() {
+      resultPanel.hidden = true;
+      preview.removeAttribute("src");
+      byId("stats").textContent = "";
+      for (const link of downloads) {
+        link.removeAttribute("href");
+      }
+      resultUrls.forEach(url => URL.revokeObjectURL(url));
+      resultUrls = [];
+    }
+
+    function isGif(file) {
+      return file.type === "image/gif" || /\.gif$/i.test(file.name);
+    }
+
+    function setMediaOptions(kind) {
+      const gifOptions = byId("gif-options");
+      gifOptions.hidden = kind === "video";
+      gifOptions.querySelector("input").disabled = gifOptions.hidden;
+      for (const label of form.querySelectorAll("[data-video]")) {
+        label.hidden = kind === "gif";
+        label.querySelector("input").disabled = label.hidden;
+      }
+    }
+
+    function selectFile(file, dropped = false) {
+      selectedFile = file;
+      if (file) mediaUrl.value = "";
+      setMediaOptions(file ? (isGif(file) ? "gif" : "video") : null);
+      byId("file-hint").textContent = dropped ? file.name : "也可以把文件拖到这里。";
+      clearResult();
+      setStatus(file ? "选好参数后，点击转换。" : "文件在浏览器内转换。");
+    }
+
+    async function loadFromUrl(address) {
+      const url = new URL(address);
+      if (url.protocol !== "https:" && url.protocol !== "http:") {
+        throw new Error("请输入 HTTP 或 HTTPS 媒体直链。");
+      }
+      setStatus("正在读取链接…");
+      const request = {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(45000),
+      };
+      let response;
+      let media;
+      try {
+        response = await fetch(url, request);
+        if (response.ok) media = await response.blob();
+      } catch (error) {
+        if (request.signal.aborted) throw new Error("读取链接超时，请重试。");
+        throw new Error("链接读取失败。请确认地址可访问，且来源站允许跨域读取。");
+      }
+      if (!media) throw new Error("链接返回 HTTP " + response.status + "。");
+      if (media.type.startsWith("text/html")) {
+        throw new Error("链接打开的是网页，请填写 GIF 或视频文件的直链。");
+      }
+
+      const name = new URL(response.url).pathname.split("/").pop() || "media";
+      const signature = await media.slice(0, 6).text();
+      const type = /^GIF8[79]a$/.test(signature) ? "image/gif" : media.type;
+      return new File([media], name, { type });
+    }
+
+    function readOptions() {
+      const width = byId("width").valueAsNumber;
+      const height = byId("height").valueAsNumber;
+      const packing = byId("packing").value;
+      if (packing.startsWith("page-") ? height % 8 : width % 8) {
+        throw new Error(packing.startsWith("page-")
+          ? "纵向排列时，高度必须是 8 的倍数。"
+          : "横向排列时，宽度必须是 8 的倍数。");
+      }
+      return {
+        width, height, packing,
+        gifFrames: byId("gif-frames").valueAsNumber,
+        seconds: byId("seconds").valueAsNumber,
+        fps: byId("fps").valueAsNumber,
+        threshold: byId("threshold").valueAsNumber,
+        dither: byId("dither").value,
+        invert: byId("invert").checked,
+      };
+    }
+
+    function checkOutputSize(count, options) {
+      if (!count) throw new Error("源文件里没有可转换的帧。");
+      if (count * options.width * options.height > 16_000_000) {
+        throw new Error("输出太大。请减小屏幕尺寸、帧数或视频时长。");
+      }
+    }
+
+    function monochrome(image, sourceWidth, sourceHeight, options) {
+      const { width, height, threshold, dither, invert } = options;
+      const scale = Math.min(width / sourceWidth, height / sourceHeight);
+      const drawnWidth = Math.max(1, Math.round(sourceWidth * scale));
+      const drawnHeight = Math.max(1, Math.round(sourceHeight * scale));
+      context.fillStyle = "#000";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(image, Math.floor((width - drawnWidth) / 2),
+        Math.floor((height - drawnHeight) / 2), drawnWidth, drawnHeight);
+      const rgba = context.getImageData(0, 0, width, height).data;
+      const gray = new Float32Array(width * height);
+      const bitmap = new Uint8Array(gray.length);
+      for (let i = 0; i < gray.length; i++) {
+        const offset = i * 4;
+        const level = Math.round(0.299 * rgba[offset] + 0.587 * rgba[offset + 1] +
+          0.114 * rgba[offset + 2]);
+        gray[i] = invert ? 255 - level : level;
+      }
+      const weights = DIFFUSION[dither];
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const index = y * width + x;
+          const level = gray[index];
+          const on = dither === "bayer" ? level * 64 > BAYER[y % 8][x % 8] * 255
+            : level >= threshold;
+          bitmap[index] = Number(on);
+          if (!weights) continue;
+          const error = level - (on ? 255 : 0);
+          for (const [dx, dy, weight] of weights) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx >= 0 && nx < width && ny < height) gray[ny * width + nx] += error * weight;
+          }
+        }
+      }
+      return bitmap;
+    }
+
+    async function convertGif(file, options) {
+      if (file.size > 64 * 1024 * 1024) throw new Error("请选择小于 64 MB 的 GIF。");
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const gif = new GifReader(bytes);
+      const { width, height } = gif;
+      const sourceCount = gif.numFrames();
+      const count = Math.min(options.gifFrames, sourceCount);
+      checkOutputSize(count, options);
+      if (!width || !height || width * height > 16_000_000) {
+        throw new Error("GIF 的画面尺寸超出浏览器转换范围。");
+      }
+
+      const sourceCanvas = document.createElement("canvas");
+      sourceCanvas.width = width;
+      sourceCanvas.height = height;
+      const sourceContext = sourceCanvas.getContext("2d");
+      const image = sourceContext.createImageData(width, height);
+      const pixels = new Uint32Array(image.data.buffer);
+      const background = 13 + bytes[11] * 3;
+      const hasBackground = Boolean(bytes[10] & 128) &&
+        bytes[11] < (1 << ((bytes[10] & 7) + 1));
+      const backgroundColor = new Uint32Array(Uint8Array.of(
+        bytes[background], bytes[background + 1], bytes[background + 2],
+        hasBackground && gif.frameInfo(0).transparent_index === null ? 255 : 0,
+      ).buffer)[0];
+      pixels.fill(backgroundColor);
+      const frames = [];
+      const delays = [];
+      for (let index = 0; index < sourceCount; index++) {
+        if (frames.length < count) {
+          const info = gif.frameInfo(index);
+          if (!info.width || !info.height || info.x + info.width > width || info.y + info.height > height) {
+            throw new Error("GIF 包含无效的画面尺寸。");
+          }
+          const previous = info.disposal === 3 ? pixels.slice() : null;
+          gif.decodeAndBlitFrameRGBA(index, image.data);
+          if (index === Math.floor(frames.length * sourceCount / count)) {
+            sourceContext.putImageData(image, 0, 0);
+            frames.push(monochrome(sourceCanvas, width, height, options));
+            delays.push(0);
+          }
+          if (previous) pixels.set(previous);
+          if (info.disposal === 2) {
+            const color = info.transparent_index === null ? backgroundColor : 0;
+            for (let y = info.y; y < info.y + info.height; y++) {
+              pixels.fill(color, y * width + info.x, y * width + info.x + info.width);
+            }
+          }
+        }
+        const frameDelay = gif.frameInfo(index).delay;
+        delays[delays.length - 1] += frameDelay <= 1 ? 100 : frameDelay * 10;
+        if (index % 16 === 0) {
+          setStatus("正在转换 GIF… " + frames.length + " / " + count);
+          await yieldToPage();
+        }
+      }
+      return { frames, delays };
+    }
+
+    function waitForMedia(video, event, action) {
+      return new Promise((resolve, reject) => {
+        function finish(error) {
+          clearTimeout(timeout);
+          video.removeEventListener(event, ready);
+          video.removeEventListener("error", failed);
+          if (error) reject(error);
+          else resolve();
+        }
+        const ready = () => finish();
+        const failed = () => finish(new Error("浏览器无法解码这个视频。请试试 H.264 编码的 MP4。"));
+        const timeout = setTimeout(() => finish(new Error("读取视频超时。")), 15000);
+        video.addEventListener(event, ready);
+        video.addEventListener("error", failed);
+        try {
+          action();
+        } catch (error) {
+          finish(error);
+        }
+      });
+    }
+
+    async function convertVideo(file, options) {
+      const url = URL.createObjectURL(file);
+      const video = document.createElement("video");
+      video.preload = "auto";
+      video.muted = true;
+      try {
+        await waitForMedia(video, "loadeddata", () => { video.src = url; });
+        const duration = Math.min(options.seconds, video.duration);
+        if (!(duration > 0) || !video.videoWidth || !video.videoHeight) {
+          throw new Error("视频文件没有可转换的画面。");
+        }
+        const count = Math.max(1, Math.round(duration * options.fps));
+        checkOutputSize(count, options);
+        const frames = [];
+        const delays = [];
+        for (let index = 0; index < count; index++) {
+          if (index) await waitForMedia(video, "seeked", () => { video.currentTime = index / options.fps; });
+          frames.push(monochrome(video, video.videoWidth, video.videoHeight, options));
+          delays.push(Math.round((index + 1) * 1000 / options.fps) -
+            Math.round(index * 1000 / options.fps));
+          setStatus("正在转换视频… " + frames.length + " / " + count);
+        }
+        return { frames, delays };
+      } finally {
+        video.removeAttribute("src");
+        video.load();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function packFrame(frame, { width, height, packing }) {
+      const bytes = new Uint8Array(width * height / 8);
+      const byPage = packing.startsWith("page-");
+      const leastFirst = packing.endsWith("-lsb");
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const offset = byPage ? (y >> 3) * width + x : y * (width >> 3) + (x >> 3);
+          const bit = (byPage ? y : x) & 7;
+          bytes[offset] |= frame[y * width + x] << (leastFirst ? bit : 7 - bit);
+        }
+      }
+      return bytes;
+    }
+
+    function makeHeader(frames, options) {
+      const { width, height, packing } = options;
+      const lines = [
+        "#ifndef OLED_ANIMATION_H", "#define OLED_ANIMATION_H", "#include <stdint.h>", "",
+        "// " + width + "x" + height + ", " + frames.length + " frames, packing: " + packing,
+        "static const uint8_t gif_frames[" + frames.length + "][" + width * height / 8 + "] = {",
+      ];
+      for (const frame of frames) {
+        const bytes = packFrame(frame, options);
+        lines.push("  {");
+        for (let offset = 0; offset < bytes.length; offset += 16) {
+          lines.push("    " + Array.from(bytes.subarray(offset, offset + 16), value => HEX[value]).join(", ") + ",");
+        }
+        lines.push("  },");
+      }
+      return new Blob([lines.concat("};", "", "#endif", "").join("\n")], { type: "text/plain" });
+    }
+
+    function makeGif({ frames, delays }, { width, height }) {
+      const buffer = [];
+      const writer = new GifWriter(buffer, width, height, { loop: 0, palette: [0, 0xffffff] });
+      let elapsed = 0;
+      for (let i = 0; i < frames.length; i++) {
+        let delay = Math.max(1, Math.round((elapsed + delays[i]) / 10) - Math.round(elapsed / 10));
+        while (delay > 65535) {
+          writer.addFrame(0, 0, width, height, frames[i], { delay: 65535 });
+          delay -= 65535;
+        }
+        writer.addFrame(0, 0, width, height, frames[i], { delay });
+        elapsed += delays[i];
+      }
+      writer.end();
+      return new Blob([Uint8Array.from(buffer)], { type: "image/gif" });
+    }
+
+    function showResult(result, options) {
+      const { frames } = result;
+      const { width, height, packing } = options;
+      const files = [makeHeader(frames, options), makeGif(result, options)];
+      resultUrls = files.map(file => URL.createObjectURL(file));
+      downloads.forEach((link, index) => {
+        link.href = resultUrls[index];
+      });
+      preview.src = resultUrls[1];
+      resultPanel.hidden = false;
+      byId("stats").textContent = width + " × " + height + " · " + frames.length +
+        " 帧 · " + packing + " · " + (width * height * frames.length / 8).toLocaleString("zh-CN") + " 字节";
+      setStatus("转换完成。");
+    }
+
+    source.addEventListener("change", () => selectFile(source.files[0]));
+    mediaUrl.addEventListener("input", () => {
+      if (mediaUrl.value.trim()) {
+        selectedFile = undefined;
+        source.value = "";
+        setMediaOptions(null);
+        byId("file-hint").textContent = "也可以把文件拖到这里。";
+      }
+      clearResult();
+      setStatus(mediaUrl.value.trim() ? "点击转换，开始读取链接。" : "文件在浏览器内转换。");
+    });
+    drop.addEventListener("dragover", event => {
+      event.preventDefault();
+      if (!controls.disabled) drop.classList.add("active");
+    });
+    drop.addEventListener("dragleave", () => drop.classList.remove("active"));
+    drop.addEventListener("drop", event => {
+      event.preventDefault();
+      drop.classList.remove("active");
+      if (!controls.disabled && event.dataTransfer.files.length) {
+        source.value = "";
+        selectFile(event.dataTransfer.files[0], true);
+      }
+    });
+    form.addEventListener("input", event => {
+      if (event.target !== source && event.target !== mediaUrl && resultUrls.length) {
+        clearResult();
+        setStatus("参数已更改，请重新转换。");
+      }
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (controls.disabled) return;
+      const address = mediaUrl.value.trim();
+      if (!selectedFile && !address) {
+        setStatus("请选择文件或填入 GIF / 视频直链。", true);
+        source.focus();
+        return;
+      }
+      clearResult();
+      controls.disabled = true;
+      byId("convert").textContent = "转换中…";
+      setStatus("正在读取源文件…");
+      try {
+        const options = readOptions();
+        canvas.width = options.width;
+        canvas.height = options.height;
+        context.imageSmoothingQuality = "high";
+        const file = address ? await loadFromUrl(address) : selectedFile;
+        const result = isGif(file) ? await convertGif(file, options) : await convertVideo(file, options);
+        showResult(result, options);
+      } catch (error) {
+        setStatus(error.message || "转换失败。", true);
+      } finally {
+        controls.disabled = false;
+        byId("convert").textContent = "转换";
+      }
+    });
+  </script>
+<!-- Embedded title font licenses
+Chewy
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+ZCOOL KuaiLe
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body>
+</html>

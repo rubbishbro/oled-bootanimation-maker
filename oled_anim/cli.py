@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 from . import __version__, gif, mp4_tools, video
 from .config import config_for_command, load_config
@@ -37,17 +38,12 @@ def _run_mp4_cut(args: argparse.Namespace) -> None:
         raise _missing_moviepy(exc) from exc
 
 
-def _run_web(args: argparse.Namespace) -> None:
-    try:
-        from . import webapp
+def _run_web(_args: argparse.Namespace) -> None:
+    import webbrowser
 
-        webapp.run(host=args.host, port=args.port, share=args.share)
-    except ImportError as exc:
-        raise SystemExit(
-            "error: Gradio is required for the web UI. "
-            "Install it with: pip install 'oled-bootanim[web]'\n"
-            f"(original error: {exc})"
-        ) from exc
+    page = Path(__file__).with_name("oled.html").resolve()
+    if not webbrowser.open(page.as_uri()):
+        print(f"Open this file in a browser: {page}")
 
 
 def _apply_config(parser: argparse.ArgumentParser, config: dict) -> None:
@@ -95,10 +91,7 @@ def build_parser(config: dict | None = None) -> argparse.ArgumentParser:
     _apply_config(cut_parser, config_for_command(config, "mp4-cut"))
     cut_parser.set_defaults(func=_run_mp4_cut)
 
-    web_parser = subparsers.add_parser("web", help="launch the optional web UI")
-    web_parser.add_argument("--host", default="127.0.0.1")
-    web_parser.add_argument("--port", type=int, default=7860)
-    web_parser.add_argument("--share", action="store_true")
+    web_parser = subparsers.add_parser("web", help="open the offline HTML converter")
     web_parser.set_defaults(func=_run_web)
 
     return parser

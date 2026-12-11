@@ -84,14 +84,14 @@ def extract_gray_frames(
     start: float,
     seconds: float,
     fps: float,
-    frame_count: int,
+    frame_count: int | None,
     target_size: tuple[int, int],
     fit: str = "crop",
     crop_size: tuple[int, int] = (1024, 512),
     crop_offset: tuple[int, int] | None = None,
     progress: bool = True,
 ) -> list[np.ndarray]:
-    """Extract exactly ``frame_count`` grayscale frames at 0, 1/fps, ... ."""
+    """Extract grayscale frames at 0, 1/fps, ... over the available interval."""
     # Imported lazily so the GIF pipeline works without the MoviePy extra.
     from .moviepy_compat import VideoFileClip, crop, resize, subclip
 
@@ -109,7 +109,9 @@ def extract_gray_frames(
         if actual_seconds <= 0:
             raise ValueError("the requested time range does not contain any video")
 
-        if frame_count > 1 and (frame_count - 1) / fps >= actual_seconds:
+        if frame_count is None:
+            frame_count = max(1, round(actual_seconds * fps))
+        elif frame_count > 1 and (frame_count - 1) / fps >= actual_seconds:
             raise ValueError(
                 "frames/fps exceeds the requested seconds; "
                 "use a larger --seconds value or fewer --frames"
@@ -158,13 +160,12 @@ def generate_from_video(
     if not options.symbol.isidentifier():
         raise ValueError("symbol must be a valid C identifier")
 
-    count = frame_count if frame_count is not None else max(1, round(seconds * fps))
     gray_frames = extract_gray_frames(
         input_video,
         start,
         seconds,
         fps,
-        count,
+        frame_count,
         options.target_size,
         fit=fit,
         crop_size=crop_size,

@@ -29,7 +29,6 @@ dependencies = [
 
 [project.optional-dependencies]
 video = ["moviepy>=1.0.3"]
-web = ["gradio>=4.0"]
 dev = [
   "moviepy>=1.0.3",
   "pytest>=7.0",
@@ -48,6 +47,9 @@ oled-bootanim = "oled_anim.cli:main"
 
 [tool.setuptools]
 packages = ["oled_anim"]
+
+[tool.setuptools.package-data]
+oled_anim = ["oled.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

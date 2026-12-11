@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Delta + RLE compressed headers with frame de-duplication.
 - Flash/RAM size estimation after every run.
 - TOML configuration files and multi-input batch mode.
-- Optional Gradio web UI (`oled-bootanim web`).
+- Standalone HTML converter for GitHub Pages and local use (`oled-bootanim web`).
 - Dockerfile with ffmpeg preinstalled.
 - Zero-allocation C decoder/player in `embedded/` plus a compiler-backed test.
 
@@ -42,11 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated preview GIF may encode fewer frames than the C header because
   identical consecutive frames are merged by the GIF encoder. Timing is
   preserved; the header always contains every frame.
-- Compatibility entry points (`final.py`, `convert_gif_to_mask.py`,
-  `mp4_to_gif.py`, `mp4_cut.py`) moved to `legacy/`; the CLI is preferred.
 
 ### Removed
 
+- Deprecated compatibility scripts in `legacy/`.
 - `requirements.txt` (use `pip install -e .` / `pyproject.toml` instead).
 - Sample videos moved to `samples/` (kept out of version control).
 

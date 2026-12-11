@@ -22,11 +22,17 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Generated / heavy assets (examples are kept on purpose)
-output.h
-binary.gif
+# Local inputs
+/samples/*
+!/samples/README.md
 *.mp4
-center_crop*.mp4
 
-!examples/output.h
-!examples/binary.gif
+# Generated animations
+output.h
+output_compressed.h
+binary.gif
+preview.gif
+oled_animation.h
+
+# Header required by the checked-in U8g2 example
+!/examples/output.h

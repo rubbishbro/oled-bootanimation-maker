@@ -80,15 +80,6 @@ oled-bootanim video --input a.mp4 b.mp4 c.mp4 --output-dir build/ --preset ssd13
 oled-bootanim video --config oled-bootanim.example.toml --input boot.mp4
 ```
 
-### 兼容旧脚本
-
-旧的入口脚本已归档到 [`legacy/`](legacy/)，仍可运行：
-
-```bash
-python legacy/final.py --input samples/2560x1280.mp4 --fps 30 --seconds 10
-python legacy/convert_gif_to_mask.py --input examples/input.gif --frames 30
-```
-
 ## 图像处理
 
 | 参数 | 默认值 | 说明 |
@@ -202,7 +193,6 @@ docker run --rm -v "$PWD:/data" oled-bootanim video --input /data/boot.mp4 \
 │   └── oled.html          # 单文件离线网页
 ├── embedded/              # C 解码器 / 播放器
 ├── examples/              # 示例输入、产物与 C 播放示例
-├── legacy/                # 旧入口脚本（已弃用，保留兼容）
 ├── samples/               # 本地源视频（不提交）
 ├── tests/                 # pytest 测试
 ├── Dockerfile

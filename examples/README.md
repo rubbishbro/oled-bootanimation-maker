@@ -3,28 +3,26 @@
 | File | Description |
 | --- | --- |
 | `input.gif` | Sample source animation (128x64, 286 frames). |
-| `binary.gif` | Preview generated from `input.gif` with `--frames 30`. |
-| `output.h` | Raw C header generated from `input.gif` with `--frames 30`. |
-| `output_compressed.h` | Delta+RLE compressed header (`ssd1306`, Floyd-Steinberg). |
+| `output.h` | Raw C header for the U8g2 player example. |
 | `play_frame.c` | Minimal U8g2 playback example for the `row-msb` packing. |
 
-The compressed header is decoded on-device by
-[`../embedded/oled_anim_player.c`](../embedded/oled_anim_player.c); see
-[`../embedded/README.md`](../embedded/README.md) for the wiring code.
-
-Regenerate both artifacts:
+Regenerate the raw header and preview GIF from the repository root.
 
 ```bash
 oled-bootanim gif --input examples/input.gif --frames 30 \
     --output-header examples/output.h --output-gif examples/binary.gif
 ```
 
-Or with the legacy script:
+Generate a Delta+RLE header for an SSD1306.
 
 ```bash
-python legacy/convert_gif_to_mask.py --input examples/input.gif --frames 30 \
-    --output-header examples/output.h --output-gif examples/binary.gif
+oled-bootanim gif --input examples/input.gif --frames 30 \
+    --preset ssd1306 --dither floyd-steinberg \
+    --output-compressed examples/output_compressed.h
 ```
+
+See the [embedded player guide](../embedded/README.md) for wiring and playback.
+The generated preview and compressed header are ignored by Git.
 
 ## Note on frame counts
 
